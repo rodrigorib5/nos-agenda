@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/nos-agenda/fonts/archivo-latin.woff2") format("woff2");
+}
+
+/* Cimento pigmentado: casca verde-garrafa, chão de cimento, três pigmentos de pessoa. */
+:root {
+  --garrafa: #1f4d3f;
+  --garrafa-2: #2c5e4f; /* ladrilho vazio sobre a casca */
+  --garrafa-tinta: #f3f0e8;
+  --chao: #e9e6e0;
+  --placa: #f6f4ef; /* cartões, barras */
+  --rejunte: #d6d2c9; /* bordas */
+  --tinta: #22231f;
+  --tinta-2: #5b5a54;
+  --p1: #3e6a8a; /* ardósia: pessoa 1 */
+  --p2: #b5462f; /* terracota: pessoa 2 */
+  --nos: #d9a441; /* ocre: os dois */
+  --p1-suave: #dde6ec;
+  --p2-suave: #f1dfd8;
+  --nos-suave: #f3e7cc;
+  --nos-tinta: #22231f;
+  --erro: #a3261b;
+  --foco: #1f4d3f;
+  --acao: #1f4d3f; /* botões principais */
+  --ativo: #1f4d3f; /* aba ativa, links */
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --garrafa: #173b30;
+    --garrafa-2: #22493d;
+    --garrafa-tinta: #ecebe4;
+    --chao: #181915;
+    --placa: #23241f;
+    --rejunte: #34352f;
+    --tinta: #ecebe4;
+    --tinta-2: #a9a79e;
+    --p1: #6f9bbb;
+    --p2: #d9775f;
+    --nos: #e0b45a;
+    --p1-suave: #24323c;
+    --p2-suave: #3a2722;
+    --nos-suave: #3a3222;
+    --nos-tinta: #181915;
+    --erro: #f08a7e;
+    --foco: #9fd3bf;
+    --acao: #2f7a63;
+    --ativo: #9fd3bf;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --color-garrafa: var(--garrafa);
+  --color-garrafa-2: var(--garrafa-2);
+  --color-garrafa-tinta: var(--garrafa-tinta);
+  --color-chao: var(--chao);
+  --color-placa: var(--placa);
+  --color-rejunte: var(--rejunte);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-p1: var(--p1);
+  --color-p2: var(--p2);
+  --color-nos: var(--nos);
+  --color-p1-suave: var(--p1-suave);
+  --color-p2-suave: var(--p2-suave);
+  --color-nos-suave: var(--nos-suave);
+  --color-nos-tinta: var(--nos-tinta);
+  --color-erro: var(--erro);
+  --color-acao: var(--acao);
+  --color-ativo: var(--ativo);
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--chao);
+  color: var(--tinta);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  overscroll-behavior-y: none;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--nos) 45%, transparent);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--foco);
+  outline-offset: 2px;
+}
+
+button,
+[role="button"],
+label {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px; /* evita zoom no iOS */
+  caret-color: var(--garrafa);
+}
+
+@media (prefers-color-scheme: dark) {
+  input,
+  textarea,
+  select {
+    caret-color: var(--foco);
+  }
+}
+
+.condensado {
+  font-stretch: 78%;
+}
+
+.pb-seguro {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pt-seguro {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+
+/* Folha inferior (dialog) */
+dialog.folha {
+  margin: auto 0 0;
+  max-width: 100%;
+  width: 100%;
+  max-height: 92dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--chao);
+  color: var(--tinta);
+  translate: 0 0;
+  transition:
+    translate 320ms var(--ease-saida),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+dialog.folha:not([open]) {
+  translate: 0 100%;
+}
+@starting-style {
+  dialog.folha[open] {
+    translate: 0 100%;
+  }
+}
+dialog.folha::backdrop {
+  background: rgb(15 20 17 / 0.45);
+  opacity: 1;
+  transition:
+    opacity 320ms var(--ease-saida),
+    overlay 320ms allow-discrete,
+    display 320ms allow-discrete;
+}
+dialog.folha:not([open])::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  dialog.folha[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (min-width: 640px) {
+  dialog.folha {
+    margin: auto;
+    max-width: 480px;
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

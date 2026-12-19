@@ -1,0 +1,146 @@
+import { ArrowLeft } from 'lucide-react'
+import { useState } from 'react'
+import { Marca } from '../componentes/Marca'
+import { supabase } from '../lib/supabase'
+
+const campo =
+  'h-14 w-full rounded-[10px] border-0 bg-garrafa-2 px-4 text-[17px] text-garrafa-tinta placeholder:text-garrafa-tinta/55 focus:outline-2 focus:outline-garrafa-tinta'
+const botao = 'h-14 w-full rounded-[10px] bg-garrafa-tinta text-[17px] font-bold text-garrafa transition-opacity disabled:opacity-50'
+
+export function Entrar() {
+  const [email, setEmail] = useState('')
+  const [codigo, setCodigo] = useState('')
+  const [etapa, setEtapa] = useState<'email' | 'codigo'>('email')
+  const [ocupado, setOcupado] = useState(false)
+  const [erro, setErro] = useState('')
+
+  async function pedirCodigo() {
+    setOcupado(true)
+    setErro('')
+    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } })
+    setOcupado(false)
+    if (error) {
+      setErro(
+        error.status === 429
+          ? 'Muitos pedidos seguidos. Espere alguns minutos e tente de novo.'
+          : !navigator.onLine
+            ? 'Sem internet. Para entrar pela primeira vez é preciso estar conectado.'
+            : 'Não deu para enviar o código. Confira o e-mail e tente de novo.',
+      )
+      return
+    }
+    setEtapa('codigo')
+  }
+
+  async function confirmar(c = codigo) {
+    if (c.length < 6) return
+    setOcupado(true)
+    setErro('')
+    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: c, type: 'email' })
+    setOcupado(false)
+    if (error) {
+      setErro('Código errado ou vencido. Confira o último e-mail ou peça outro código.')
+      setCodigo('')
+    }
+  }
+
+  return (
+    <div className="pt-seguro pb-seguro flex min-h-dvh flex-col bg-garrafa px-6 text-garrafa-tinta">
+      <div className="flex flex-1 flex-col justify-center py-10">
+        <Marca tamanho={64} />
+        <h1 className="condensado mt-6 text-[64px] leading-[0.9] font-extrabold tracking-[-0.03em]">Nós</h1>
+        <p className="mt-3 max-w-[30ch] text-[18px] leading-snug opacity-85">A agenda e as listas de vocês dois, sempre iguais nos dois celulares.</p>
+      </div>
+
+      <div className="pb-8">
+        {etapa === 'email' ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              void pedirCodigo()
+            }}
+            className="flex flex-col gap-3"
+          >
+            <label htmlFor="email" className="text-[15px] font-semibold">
+              Seu e-mail
+            </label>
+            <input
+              id="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="voce@exemplo.com"
+              className={campo}
+              aria-describedby={erro ? 'erro-entrar' : 'dica-entrar'}
+            />
+            <p id="dica-entrar" className="text-[14px] opacity-75">
+              Enviamos um código de 6 números. Sem senha.
+            </p>
+            {erro && (
+              <p id="erro-entrar" role="alert" className="text-[15px] font-semibold text-[#ffb4a6]">
+                {erro}
+              </p>
+            )}
+            <button type="submit" disabled={ocupado || !email.includes('@')} className={botao}>
+              {ocupado ? 'Enviando…' : 'Receber código'}
+            </button>
+          </form>
+        ) : (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              void confirmar()
+            }}
+            className="flex flex-col gap-3"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setEtapa('email')
+                setErro('')
+                setCodigo('')
+              }}
+              className="-ml-2 flex h-11 items-center gap-1 self-start rounded-full px-2 text-[15px] font-semibold opacity-85"
+            >
+              <ArrowLeft size={18} aria-hidden="true" /> Trocar e-mail
+            </button>
+            <label htmlFor="codigo" className="text-[15px] font-semibold">
+              Código enviado para {email.trim()}
+            </label>
+            <input
+              id="codigo"
+              autoFocus
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]*"
+              maxLength={6}
+              value={codigo}
+              onChange={(e) => {
+                const v = e.target.value.replace(/\D/g, '').slice(0, 6)
+                setCodigo(v)
+                if (v.length === 6) void confirmar(v)
+              }}
+              placeholder="000000"
+              className={`${campo} condensado text-center text-[32px] font-bold tracking-[0.4em]`}
+              aria-describedby={erro ? 'erro-codigo' : undefined}
+            />
+            {erro && (
+              <p id="erro-codigo" role="alert" className="text-[15px] font-semibold text-[#ffb4a6]">
+                {erro}
+              </p>
+            )}
+            <button type="submit" disabled={ocupado || codigo.length < 6} className={botao}>
+              {ocupado ? 'Conferindo…' : 'Entrar'}
+            </button>
+            <button type="button" onClick={() => void pedirCodigo()} disabled={ocupado} className="h-11 text-[15px] font-semibold opacity-85">
+              Não chegou? Enviar de novo
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  )
+}
