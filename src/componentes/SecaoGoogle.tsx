@@ -7,7 +7,7 @@ import { Interruptor } from './EditorEvento'
 
 const URL_BASE = import.meta.env.VITE_SUPABASE_URL as string
 const campo =
-  'h-12 w-full min-w-0 rounded-[10px] border border-rejunte bg-chao px-3 text-[15px] placeholder:text-tinta-2/70 focus:border-ativo focus:outline-none'
+  'h-12 w-full min-w-0 rounded-[10px] border border-rejunte bg-chao px-3 text-[15px] placeholder:text-tinta-2 focus:border-ativo focus:outline-none'
 const botao = 'flex h-11 items-center justify-center gap-2 rounded-[10px] px-4 text-[15px] font-bold'
 
 function quando(iso: string | null) {

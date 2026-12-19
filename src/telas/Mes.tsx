@@ -76,12 +76,12 @@ export function Mes({ hoje, selecionado, setSelecionado, eventos, pessoas, meuId
       </Casca>
 
       <div className="px-4 pt-3">
-        <div className="grid grid-cols-7 gap-1.5 pb-1.5 text-center text-[11px] font-bold text-tinta-2" aria-hidden="true">
+        <div className="grid grid-cols-7 gap-0.5 pb-1.5 text-center text-[11px] font-bold text-tinta-2" aria-hidden="true">
           {LETRAS_SEMANA.map((l, i) => (
             <span key={i}>{l}</span>
           ))}
         </div>
-        <div className="grid grid-cols-7 gap-1.5" role="group" aria-label={`Dias de ${nomeMes(mes)}`}>
+        <div className="grid grid-cols-7 gap-0.5" role="group" aria-label={`Dias de ${nomeMes(mes)}`}>
           {dias.map((d) => {
             const m = marcas.get(d)!
             return (

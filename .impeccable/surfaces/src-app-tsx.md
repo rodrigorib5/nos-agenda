@@ -20,7 +20,7 @@ OWN-WORLD: Cimento pigmentado fosco. Casca verde-garrafa (#1F4D3F) no topo; chã
 
 STORY: Abre e vê hoje: número do dia enorme, a semana em ladrilhos, a lista de hoje. Lê de quem é cada coisa pela cor e inicial. Toca + embaixo e cria em segundos. O que o outro mudou fica aceso até ser visto. Em Listas marca compras com uma mão, offline.
 
-FIRST VIEWPORT: Cabeçalho verde-garrafa (dia em 76px condensado, dia da semana e mês à direita), faixa de 7 ladrilhos da semana com hoje contornado; abaixo, seções HOJE/AMANHÃ com cartões de evento (hora tabular, título, local, selo da pessoa). Barra inferior: Agenda, Mês, + central, Listas, Nós.
+FIRST VIEWPORT: Cabeçalho verde-garrafa (dia em 76px condensado, dia da semana e mês à direita), faixa de 14 ladrilhos (esta semana e a próxima; dias passados recuam) com hoje contornado; abaixo, HOJE e depois só os próximos dias que têm eventos, com cartões (hora tabular, título, local, selo da pessoa). Mudança de 7 para 14 ladrilhos: na sexta e no sábado "essa semana" já passou quase toda, e a próxima semana é o que responde a olhada rápida e o combinar planos. AMANHÃ vira "próximo dia com eventos" para não gastar a tela com dias vazios. Barra inferior: Agenda, Mês, + central, Listas, Nós.
 
 FORM: Grounded candidate 3 of 7 (ladrilho hidráulico), assigned by the roll. seed:c3986cbab7ef39ec. Raises: mudança persistente até ser vista (painel de embarque); hierarquia por escala (specimen); estado exato, evento pendente = ladrilho meio assentado (manual com abas); dia focado, resto recua (parede de streaming).
 

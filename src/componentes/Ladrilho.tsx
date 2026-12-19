@@ -30,23 +30,14 @@ export function Ladrilho({ numero, marcas, sobre, hoje, selecionado, apagado, fo
       type="button"
       {...resto}
       className={[
-        'relative aspect-square w-full rounded-[4px] transition-[opacity,scale,outline-color] duration-200 ease-saida active:scale-95',
-        apagado ? 'opacity-35' : 'opacity-100',
+        'relative aspect-square w-full rounded-[2px] transition-[opacity,scale,outline-color] duration-200 ease-saida active:scale-95',
+        apagado ? 'opacity-65' : 'opacity-100',
         foraDoMes ? 'opacity-40' : '',
-        selecionado
-          ? casca
-            ? 'outline-[2.5px] outline-offset-2 outline-garrafa-tinta outline'
-            : 'outline-[2.5px] outline-offset-2 outline-tinta outline'
-          : hoje
-            ? casca
-              ? 'outline-2 outline-offset-2 outline-garrafa-tinta/60 outline'
-              : 'outline-2 outline-offset-2 outline-garrafa outline'
-            : '',
         casca ? '' : 'ring-1 ring-inset ring-rejunte',
         className,
       ].join(' ')}
     >
-      <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full overflow-hidden rounded-[4px]" aria-hidden="true">
+      <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full overflow-hidden rounded-[2px]" aria-hidden="true">
         <rect width="40" height="40" fill={base} />
         {marcas.p1 && (
           <g fill="var(--p1)">
@@ -62,6 +53,19 @@ export function Ladrilho({ numero, marcas, sobre, hoje, selecionado, apagado, fo
         )}
         {marcas.nos && <path d="M20 4L36 20L20 36L4 20Z" fill="var(--nos)" />}
         <circle cx="20" cy="20" r="11" fill={miolo} />
+        {(selecionado || hoje) && (
+          <rect
+            x="1.5"
+            y="1.5"
+            width="37"
+            height="37"
+            rx="1"
+            fill="none"
+            strokeWidth={selecionado ? 3 : 2.5}
+            stroke={casca ? 'var(--garrafa-tinta)' : selecionado ? 'var(--tinta)' : 'var(--garrafa)'}
+            strokeOpacity={casca && !selecionado ? 0.75 : 1}
+          />
+        )}
       </svg>
       <span
         className={[

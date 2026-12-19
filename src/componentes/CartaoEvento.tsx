@@ -43,16 +43,19 @@ export function CartaoEvento({ oc, dia, pessoas, meuId, vistos, onAbrir }: Props
   const comecaAntes = oc.dia < dia
   const terminaDepois = chaveDoDia(oc.fim) > dia
   const corAutor = pessoas.outro?.slot === 2 ? 'var(--p2)' : 'var(--p1)'
+  const fundoAutor = pessoas.outro?.slot === 2 ? 'var(--p2-suave)' : 'var(--p1-suave)'
 
   return (
     <button
       ref={ref}
       type="button"
       onClick={() => onAbrir(oc)}
-      className="grid w-full grid-cols-[56px_1fr_auto] items-center gap-3 rounded-[10px] border bg-placa p-3 text-left transition-[border-color,box-shadow] duration-700 ease-saida active:bg-chao"
+      className={`grid w-full grid-cols-[56px_1fr_auto] items-center gap-3 rounded-[10px] border p-3 text-left transition-[border-color,background-color] duration-700 ease-saida active:brightness-95 ${
+        ev._pendente === 1 ? 'border-dashed' : ''
+      }`}
       style={{
         borderColor: nova ? corAutor : 'var(--rejunte)',
-        boxShadow: nova ? `0 0 0 3px color-mix(in srgb, ${corAutor} 22%, transparent)` : 'none',
+        backgroundColor: nova ? fundoAutor : 'var(--placa)',
       }}
       aria-label={`${ev.title}, ${ev.all_day ? 'dia todo' : hhmm(oc.inicio)}, ${quem}${nova ? `, ${autor ?? 'alguém'} ${nova}` : ''}`}
     >

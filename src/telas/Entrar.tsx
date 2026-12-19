@@ -4,7 +4,7 @@ import { Marca } from '../componentes/Marca'
 import { supabase } from '../lib/supabase'
 
 const campo =
-  'h-14 w-full rounded-[10px] border-0 bg-garrafa-2 px-4 text-[17px] text-garrafa-tinta placeholder:text-garrafa-tinta/55 focus:outline-2 focus:outline-garrafa-tinta'
+  'h-14 w-full rounded-[10px] border-0 bg-garrafa-2 px-4 text-[17px] text-garrafa-tinta placeholder:text-garrafa-tinta/80 focus:outline-2 focus:outline-garrafa-tinta'
 const botao = 'h-14 w-full rounded-[10px] bg-garrafa-tinta text-[17px] font-bold text-garrafa transition-opacity disabled:opacity-50'
 
 export function Entrar() {

@@ -75,12 +75,12 @@ export function Agenda({ hoje, foco, setFoco, eventos, pessoas, meuId, onAbrir, 
           </div>
           <SinalSincronia />
         </div>
-        <div className="mt-5 grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold opacity-70" aria-hidden="true">
+        <div className="mt-5 grid grid-cols-7 gap-0.5 text-center text-[11px] font-semibold opacity-70" aria-hidden="true">
           {LETRAS_SEMANA.map((l, i) => (
             <span key={i}>{l}</span>
           ))}
         </div>
-        <div className="mt-1.5 grid grid-cols-7 gap-1.5" role="group" aria-label="Esta semana e a próxima">
+        <div className="mt-1.5 grid grid-cols-7 gap-0.5" role="group" aria-label="Esta semana e a próxima">
           {faixa.map((d) => {
             const m = marcas.get(d)!
             return (

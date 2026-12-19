@@ -28,8 +28,8 @@ export function BarraInferior({ aba, setAba, onMais, rotuloMais }: { aba: Aba; s
     )
   }
   return (
-    <nav className="pb-seguro fixed inset-x-0 bottom-0 z-20 border-t border-rejunte bg-placa/95 backdrop-blur-md" aria-label="Principal">
-      <div className="mx-auto grid max-w-[560px] grid-cols-[1fr_1fr_76px_1fr_1fr] items-center px-1">
+    <nav className="fixed inset-x-0 bottom-0 z-20" aria-label="Principal">
+      <div className="pb-seguro mx-auto grid max-w-[560px] grid-cols-[1fr_1fr_76px_1fr_1fr] items-center border-t border-rejunte bg-placa px-1 sm:border-x">
         {item(ABAS[0])}
         {item(ABAS[1])}
         <button

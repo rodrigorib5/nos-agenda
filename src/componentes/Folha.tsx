@@ -35,7 +35,7 @@ export function Folha({ aberta, titulo, onFechar, children, rodape }: Props) {
       }}
     >
       <div className="flex max-h-[92dvh] flex-col">
-        <div className="flex items-center justify-between px-4 pt-3 pb-1">
+        <div className="flex items-center justify-between border-b border-rejunte px-4 pt-3 pb-2">
           <h2 className="text-[17px] font-bold">{titulo}</h2>
           <button
             type="button"
@@ -46,7 +46,7 @@ export function Folha({ aberta, titulo, onFechar, children, rodape }: Props) {
             <X size={22} />
           </button>
         </div>
-        <div ref={corpo} className="flex-1 overflow-y-auto overscroll-contain px-4 pb-4">{children}</div>
+        <div ref={corpo} className="flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-4">{children}</div>
         {rodape && <div className="pb-seguro border-t border-rejunte bg-chao px-4 pt-3">{rodape}</div>}
       </div>
     </dialog>

@@ -125,7 +125,7 @@ function Principal({ meuId, email }: { meuId: string; email: string | undefined 
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-[560px] pb-[calc(84px+env(safe-area-inset-bottom))]">
+    <div className="mx-auto min-h-dvh max-w-[560px] pb-[calc(84px+env(safe-area-inset-bottom))] sm:border-x sm:border-rejunte">
       {aba === 'agenda' && <Agenda {...comum} foco={foco} setFoco={setFoco} />}
       {aba === 'mes' && <Mes {...comum} selecionado={diaMes} setSelecionado={setDiaMes} />}
       {aba === 'listas' && <Listas lista={lista} setLista={setLista} campoRef={campoLista} />}
