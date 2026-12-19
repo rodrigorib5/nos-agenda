@@ -255,13 +255,13 @@ export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtiv
               return (
                 <label
                   key={String(o.slot)}
-                  className={`flex h-14 cursor-pointer items-center gap-2 rounded-[10px] border px-2.5 transition-colors duration-150 ${
+                  className={`flex h-[72px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[10px] border px-2 transition-colors duration-150 ${
                     ativo ? 'border-tinta bg-placa' : 'border-rejunte bg-transparent'
                   }`}
                 >
                   <input type="radio" name="dono" className="sr-only" checked={ativo} onChange={() => setDono(o.slot)} />
                   <Selo slot={o.slot} nome={o.nome} tamanho={24} />
-                  <span className={`truncate text-[14px] ${ativo ? 'font-bold' : 'font-medium'}`}>{o.nome}</span>
+                  <span className={`max-w-full truncate text-[14px] ${ativo ? 'font-bold' : 'font-medium'}`}>{o.nome}</span>
                 </label>
               )
             })}

@@ -38,6 +38,20 @@ async function pessoa(browser, email, esquema = 'light') {
 const b = await chromium.launch()
 const shot = (p, nome) => p.screenshot({ path: `${out}/${nome}.png` })
 
+// Tela de entrar (e-mail e código)
+{
+  const ctx = await b.newContext({ ...devices['iPhone 13'], locale: 'pt-BR' })
+  const p = await ctx.newPage()
+  await p.goto(APP)
+  await p.getByLabel('Seu e-mail').waitFor()
+  await shot(p, '00-entrar-email')
+  await p.getByLabel('Seu e-mail').fill(`visita-${sufixo}@teste.local`)
+  await p.getByRole('button', { name: 'Receber código' }).click()
+  await p.getByLabel(/Código enviado/).waitFor()
+  await shot(p, '00-entrar-codigo')
+  await ctx.close()
+}
+
 // Pessoa 1 cria a agenda
 const A = await pessoa(b, `rodrigo-${sufixo}@teste.local`)
 await shot(A.p, '01-boas-vindas')
@@ -45,7 +59,7 @@ await A.p.getByPlaceholder('Seu nome ou apelido').fill('Rodrigo')
 await A.p.getByRole('button', { name: 'Começar nossa agenda' }).click()
 await A.p.getByRole('navigation', { name: 'Principal' }).waitFor()
 await shot(A.p, '02-agenda-vazia')
-await A.p.getByRole('button', { name: 'Nós' }).click()
+await A.p.getByRole('button', { name: 'Nós', exact: true }).click()
 await A.p.getByLabel(/^Código [A-Z0-9] /).waitFor()
 const convite = (await A.p.getByLabel(/^Código [A-Z0-9] /).getAttribute('aria-label')).replace(/Código |\s/g, '')
 await shot(A.p, '03-nos-convite')
@@ -75,7 +89,18 @@ await A.p.getByRole('button', { name: 'Agenda' }).click()
 await novoEvento(A.p, { titulo: 'Academia', hora: '18:00', repete: 'Toda semana', local: 'Smart Fit' })
 await novoEvento(A.p, { titulo: 'Jantar e cinema', dono: 'Nós dois', hora: '20:30', local: 'Shopping' })
 await A.p.getByRole('button', { name: 'Novo evento' }).click()
+await A.p.getByPlaceholder('O que vai acontecer?').fill('Mercado do mês')
+await A.p.locator('label', { hasText: 'Nós dois' }).click()
+await A.p.getByLabel('Repetir', { exact: true }).selectOption({ label: 'Todo mês' })
+await A.p.waitForTimeout(700) // fim da animação da folha
+await A.p.evaluate(() => document.querySelector('dialog .overflow-y-auto')?.scrollTo({ top: 0 }))
 await shot(A.p, '04-editor')
+await A.p.evaluate(() => {
+  const d = document.querySelector('dialog .overflow-y-auto')
+  d?.scrollTo({ top: d.scrollHeight })
+})
+await A.p.waitForTimeout(200)
+await shot(A.p, '04b-editor-rolado')
 await A.p.getByRole('button', { name: 'Fechar' }).click()
 
 // Pessoa 2 cria um evento dela; pessoa 1 deve ver aceso
@@ -110,10 +135,13 @@ await A.p.getByRole('button', { name: /No carrinho/ }).click()
 await shot(A.p, '09-listas')
 
 // Google Agenda: link de saída + importar a agenda pública de feriados como exemplo
-await A.p.getByRole('button', { name: 'Nós' }).click()
+await A.p.getByRole('button', { name: 'Nós', exact: true }).click()
 const link = await A.p.getByLabel('Link da agenda Nós').inputValue()
 const ics = await (await fetch(link)).text()
 if (!ics.includes('SUMMARY:Jantar e cinema')) erros.push('Link iCal sem os eventos')
+await A.p.getByText('Trazer minha agenda Google para o Nós').scrollIntoViewIfNeeded()
+await A.p.evaluate(() => window.scrollBy(0, 120))
+await shot(A.p, '11b-google-importar')
 await A.p.getByLabel('Endereço secreto no formato iCal').fill('https://calendar.google.com/calendar/ical/pt-br.brazilian%23holiday%40group.v.calendar.google.com/public/basic.ics')
 await A.p.getByRole('button', { name: 'Conectar' }).click()
 await A.p.getByText(/Conectada\. \d+ eventos/).waitFor({ timeout: 30000 }).catch(() => erros.push('Importação do Google não concluiu'))
@@ -128,6 +156,22 @@ await B.p.getByRole('button', { name: 'Mês' }).click()
 await B.p.getByRole('button', { name: 'Próximo mês' }).click()
 await B.p.getByRole('button', { name: /^1 de janeiro/ }).click()
 if (!(await B.p.getByText('Google', { exact: true }).count())) erros.push('Ana não vê os eventos do Google do Rodrigo')
+
+// Computador (1440x900): mesma sessão da pessoa 1
+{
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', storageState: await A.ctx.storageState() })
+  const p = await ctx.newPage()
+  await p.goto(APP)
+  await p.getByRole('navigation', { name: 'Principal' }).waitFor()
+  await p.getByText('Jantar e cinema').first().waitFor()
+  await p.waitForTimeout(600)
+  await shot(p, 'desktop')
+  await p.getByRole('button', { name: 'Nós', exact: true }).click()
+  await p.getByText('Ver o Nós dentro do Google Agenda').scrollIntoViewIfNeeded()
+  await p.waitForTimeout(400)
+  await shot(p, 'desktop-nos')
+  await ctx.close()
+}
 
 // Recarregar offline: app abre do cache com dados locais
 await A.ctx.setOffline(true)
