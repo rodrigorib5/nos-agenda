@@ -21,16 +21,24 @@ async function codigoPara(email) {
   throw new Error('código não chegou para ' + email)
 }
 
-async function pessoa(browser, email, esquema = 'light') {
+async function pessoa(browser, email, esquema = 'light', comSenha = false) {
   const ctx = await browser.newContext({ ...devices['iPhone 13'], colorScheme: esquema, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' })
   const p = await ctx.newPage()
   p.on('pageerror', (e) => erros.push(`${email} pageerror: ${e.message}`))
   p.on('console', (m) => m.type() === 'error' && erros.push(`${email} console: ${m.text()}`))
   await p.goto(APP)
-  await p.getByLabel('Seu e-mail').fill(email)
-  await p.getByRole('button', { name: 'Receber código' }).click()
-  const c = await codigoPara(email)
-  await p.getByLabel(/Código de 6 números/).fill(c)
+  if (comSenha) {
+    await p.getByRole('button', { name: 'Primeira vez aqui? Criar conta' }).click()
+    await p.getByLabel('Seu e-mail').fill(email)
+    await p.getByLabel('Escolha uma senha').fill('senha-teste-123')
+    await p.getByRole('button', { name: 'Criar conta', exact: true }).click()
+  } else {
+    await p.getByRole('button', { name: 'Prefiro receber um código por e-mail' }).click()
+    await p.getByLabel('Seu e-mail').fill(email)
+    await p.getByRole('button', { name: 'Receber código' }).click()
+    const c = await codigoPara(email)
+    await p.getByLabel(/Código de 6 números/).fill(c)
+  }
   await p.getByPlaceholder('Seu nome ou apelido').waitFor()
   return { ctx, p }
 }
@@ -43,7 +51,9 @@ const shot = (p, nome) => p.screenshot({ path: `${out}/${nome}.png` })
   const ctx = await b.newContext({ ...devices['iPhone 13'], locale: 'pt-BR' })
   const p = await ctx.newPage()
   await p.goto(APP)
-  await p.getByLabel('Seu e-mail').waitFor()
+  await p.getByLabel('Senha', { exact: true }).waitFor()
+  await shot(p, '00-entrar-senha')
+  await p.getByRole('button', { name: 'Prefiro receber um código por e-mail' }).click()
   await shot(p, '00-entrar-email')
   await p.getByLabel('Seu e-mail').fill(`visita-${sufixo}@teste.local`)
   await p.getByRole('button', { name: 'Receber código' }).click()
@@ -66,7 +76,7 @@ await shot(A.p, '03-nos-convite')
 console.log('convite', convite)
 
 // Pessoa 2 entra com o código
-const B = await pessoa(b, `ana-${sufixo}@teste.local`, 'dark')
+const B = await pessoa(b, `ana-${sufixo}@teste.local`, 'dark', true)
 await B.p.getByPlaceholder('Seu nome ou apelido').fill('Ana')
 await B.p.getByRole('button', { name: 'Tenho um código de convite' }).click()
 await B.p.getByLabel('Código de convite').fill(convite)
@@ -171,6 +181,28 @@ if (!(await B.p.getByText('Google', { exact: true }).count())) erros.push('Ana n
   await p.waitForTimeout(400)
   await shot(p, 'desktop-nos')
   await ctx.close()
+}
+
+// Senha: pessoa 1 (que entrou por código) define senha e entra num aparelho novo com ela
+{
+  await A.p.getByRole('button', { name: 'Nós', exact: true }).click()
+  await A.p.getByLabel('Nova senha').fill('outra-senha-456')
+  await A.p.getByRole('button', { name: 'Salvar' }).click()
+  await A.p.getByText('Senha salva.').waitFor()
+  await shot(A.p, '17-senha-salva')
+  const ctx = await b.newContext({ ...devices['iPhone 13'], locale: 'pt-BR' })
+  const p = await ctx.newPage()
+  await p.goto(APP)
+  await p.getByLabel('Seu e-mail').fill(`rodrigo-${sufixo}@teste.local`)
+  await p.getByLabel('Senha', { exact: true }).fill('senha-errada')
+  await p.getByRole('button', { name: 'Entrar', exact: true }).click()
+  await p.getByRole('alert').waitFor()
+  await shot(p, '18-senha-errada')
+  await p.getByLabel('Senha', { exact: true }).fill('outra-senha-456')
+  await p.getByRole('button', { name: 'Entrar', exact: true }).click()
+  await p.getByRole('navigation', { name: 'Principal' }).waitFor()
+  await ctx.close()
+  await A.p.getByRole('button', { name: 'Agenda', exact: true }).click()
 }
 
 // Recarregar offline: app abre do cache com dados locais

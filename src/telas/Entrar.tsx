@@ -10,7 +10,8 @@ const botao = 'h-14 w-full rounded-[10px] bg-garrafa-tinta text-[17px] font-bold
 export function Entrar() {
   const [email, setEmail] = useState('')
   const [codigo, setCodigo] = useState('')
-  const [etapa, setEtapa] = useState<'email' | 'codigo'>('email')
+  const [etapa, setEtapa] = useState<'senha' | 'criar' | 'email' | 'codigo'>('senha')
+  const [senha, setSenha] = useState('')
   const [ocupado, setOcupado] = useState(false)
   const [erro, setErro] = useState('')
   const [google, setGoogle] = useState(false)
@@ -27,6 +28,23 @@ export function Entrar() {
       setOcupado(false)
       setErro(navigator.onLine ? 'Não deu para abrir o Google. Tente de novo.' : 'Sem internet. Para entrar pela primeira vez é preciso estar conectado.')
     }
+  }
+
+  async function entrarComSenha(e: React.FormEvent) {
+    e.preventDefault()
+    setOcupado(true)
+    setErro('')
+    const dados = { email: email.trim(), password: senha }
+    const { error } = etapa === 'criar' ? await supabase.auth.signUp(dados) : await supabase.auth.signInWithPassword(dados)
+    setOcupado(false)
+    if (!error) return
+    if (!navigator.onLine) setErro('Sem internet. Para entrar pela primeira vez é preciso estar conectado.')
+    else if (error.code === 'user_already_exists') setErro('Esse e-mail já tem conta. Volte e entre com a senha.')
+    else if (error.code === 'weak_password') setErro('Use pelo menos 6 caracteres na senha.')
+    else if (error.code === 'invalid_credentials')
+      setErro('E-mail ou senha errados. Se você só entrou por link até agora, abra o Nós no navegador e crie a senha em Nós › Senha.')
+    else if (error.status === 429) setErro('Muitas tentativas seguidas. Espere alguns minutos.')
+    else setErro('Não deu para entrar agora. Tente de novo.')
   }
 
   async function pedirCodigo() {
@@ -68,7 +86,72 @@ export function Entrar() {
       </div>
 
       <div className="pb-8">
-        {etapa === 'email' ? (
+        {etapa === 'senha' || etapa === 'criar' ? (
+          <form onSubmit={(e) => void entrarComSenha(e)} className="flex flex-col gap-3">
+            {google && (
+              <>
+                <button type="button" onClick={() => void entrarComGoogle()} disabled={ocupado} className={`${botao} flex items-center justify-center gap-3`}>
+                  Entrar com Google
+                </button>
+                <div className="flex items-center gap-3 py-1 text-[14px] opacity-75" aria-hidden="true">
+                  <span className="h-px flex-1 bg-garrafa-tinta/40" /> ou <span className="h-px flex-1 bg-garrafa-tinta/40" />
+                </div>
+              </>
+            )}
+            {etapa === 'criar' && <p className="text-[17px] font-semibold">Criar conta</p>}
+            <label htmlFor="email" className="text-[15px] font-semibold">
+              Seu e-mail
+            </label>
+            <input id="email" type="email" inputMode="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" className={campo} />
+            <label htmlFor="senha" className="text-[15px] font-semibold">
+              {etapa === 'criar' ? 'Escolha uma senha' : 'Senha'}
+            </label>
+            <input
+              id="senha"
+              type="password"
+              autoComplete={etapa === 'criar' ? 'new-password' : 'current-password'}
+              required
+              minLength={6}
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              className={campo}
+              aria-describedby={erro ? 'erro-senha' : etapa === 'criar' ? 'dica-senha' : undefined}
+            />
+            {etapa === 'criar' && (
+              <p id="dica-senha" className="text-[14px] opacity-75">
+                Pelo menos 6 caracteres. O celular pode guardar para você.
+              </p>
+            )}
+            {erro && (
+              <p id="erro-senha" role="alert" className="text-[15px] font-semibold text-erro-casca">
+                {erro}
+              </p>
+            )}
+            <button type="submit" disabled={ocupado || !email.includes('@') || senha.length < 6} className={botao}>
+              {ocupado ? 'Entrando…' : etapa === 'criar' ? 'Criar conta' : 'Entrar'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setEtapa(etapa === 'criar' ? 'senha' : 'criar')
+                setErro('')
+              }}
+              className="h-11 text-[15px] font-semibold"
+            >
+              {etapa === 'criar' ? 'Já tenho conta' : 'Primeira vez aqui? Criar conta'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setEtapa('email')
+                setErro('')
+              }}
+              className="h-11 text-[15px] opacity-85"
+            >
+              Prefiro receber um código por e-mail
+            </button>
+          </form>
+        ) : etapa === 'email' ? (
           <form
             onSubmit={(e) => {
               e.preventDefault()
@@ -76,22 +159,9 @@ export function Entrar() {
             }}
             className="flex flex-col gap-3"
           >
-            {google && (
-              <>
-                <button type="button" onClick={() => void entrarComGoogle()} disabled={ocupado} className={`${botao} flex items-center justify-center gap-3`}>
-                  <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-                    <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z" />
-                    <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.1 38 46.5 31.8 46.5 24.5z" />
-                    <path fill="#FBBC05" d="M10.6 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6z" />
-                    <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z" />
-                  </svg>
-                  Entrar com Google
-                </button>
-                <div className="flex items-center gap-3 py-1 text-[14px] opacity-75" aria-hidden="true">
-                  <span className="h-px flex-1 bg-garrafa-tinta/40" /> ou pelo e-mail <span className="h-px flex-1 bg-garrafa-tinta/40" />
-                </div>
-              </>
-            )}
+            <button type="button" onClick={() => setEtapa('senha')} className="-ml-2 flex h-11 items-center gap-1 self-start rounded-full px-2 text-[15px] font-semibold opacity-85">
+              <ArrowLeft size={18} aria-hidden="true" /> Entrar com senha
+            </button>
             <label htmlFor="email" className="text-[15px] font-semibold">
               Seu e-mail
             </label>

@@ -1,3 +1,4 @@
+import { SecaoSenha } from '../componentes/SecaoSenha'
 import { Bell, Check, Copy, EllipsisVertical, LogOut, Pencil, Share, Smartphone } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
@@ -184,6 +185,13 @@ export function Nos({ pessoas, email, onPushMudou }: Props) {
             </div>
             {erro && <p className="mt-3 text-[14px] font-semibold text-erro">{erro}</p>}
           </div>
+        </section>
+
+        <section aria-labelledby="t-senha">
+          <h2 id="t-senha" className="mb-2 text-[13px] font-bold text-tinta-2">
+            Senha
+          </h2>
+          <SecaoSenha />
         </section>
 
         <section aria-labelledby="t-google">

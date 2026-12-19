@@ -25,7 +25,7 @@ O script cria o projeto em São Paulo, aplica o banco (`supabase/migrations`), e
 
 ### E-mail de login (importante)
 
-O servidor de e-mail padrão do Supabase só envia para membros da organização e poucas mensagens por hora. No plano grátis ele também manda só um link, que no iPhone abre no Safari e não no app instalado. Ligue o envio pelo Gmail (grátis) com `scripts/ligar-email-gmail.sh`: crie antes uma senha de app em https://myaccount.google.com/apppasswords. O script pede a senha sem mostrá-la e volta o código de 6 números.
+O servidor de e-mail padrão do Supabase só envia para membros da organização e poucas mensagens por hora. Por isso o jeito padrão de entrar é **e-mail e senha** (não precisa de e-mail nenhum chegar). Quem entrou antes por link define a senha em Nós › Senha. No plano grátis o e-mail também manda só um link, que no iPhone abre no Safari e não no app instalado. Ligue o envio pelo Gmail (grátis) com `scripts/ligar-email-gmail.sh`: crie antes uma senha de app em https://myaccount.google.com/apppasswords. O script pede a senha sem mostrá-la e volta o código de 6 números.
 
 ## Desenvolvimento local
 
