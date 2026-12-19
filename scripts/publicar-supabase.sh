@@ -32,10 +32,17 @@ echo "» Ligando a pasta ao projeto…"
 supabase link --project-ref "$REF" --yes
 
 echo "» Enviando configuração de login (código por e-mail, URLs do site)…"
-supabase config push --yes
+if ! supabase config push --yes >/dev/null 2>&1; then
+  # Plano grátis sem SMTP próprio não aceita modelo de e-mail: envia o resto.
+  echo "  (modelo de e-mail fica para quando houver SMTP próprio)"
+  TMPW="$(mktemp -d)"; mkdir -p "$TMPW/supabase"; cp -r supabase/.temp "$TMPW/supabase/"
+  node -e "const fs=require('fs');const s=fs.readFileSync('supabase/config.jsonc','utf8');const a=s.indexOf('      \"template\": {');const b=s.indexOf('      // Uncomment to customize notification email template');fs.writeFileSync('$TMPW/supabase/config.jsonc',a>0&&b>a?s.slice(0,a)+s.slice(b):s)"
+  supabase config push --workdir "$TMPW" --yes >/dev/null
+  rm -rf "$TMPW"
+fi
 
 echo "» Criando tabelas, regras de acesso e agendamentos…"
-supabase db push --yes
+supabase db push --remote --yes
 
 echo "» Gerando segredos de produção (notificações e agendamento)…"
 SEG="supabase/functions/.env.producao"
