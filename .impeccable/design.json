@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T06:11:00.906379+00:00",
+  "title": "Design System: Nós",
+  "extensions": {
+    "colorMeta": {
+      "garrafa": {
+        "role": "primary",
+        "displayName": "Verde-garrafa",
+        "canonical": "#1f4d3f",
+        "dark": "#173b30",
+        "tonalRamp": [
+          "#1b312b",
+          "#2b5548",
+          "#387a66",
+          "#44a185",
+          "#6abea4",
+          "#9fd0c1",
+          "#cee4dd",
+          "#eff5f4"
+        ]
+      },
+      "garrafa-2": {
+        "role": "primary",
+        "displayName": "Verde-garrafa claro",
+        "canonical": "#2c5e4f",
+        "dark": "#22493d",
+        "tonalRamp": [
+          "#1b312b",
+          "#2b5548",
+          "#387a66",
+          "#44a185",
+          "#6abea4",
+          "#9fd0c1",
+          "#cee4dd",
+          "#eff5f4"
+        ]
+      },
+      "garrafa-tinta": {
+        "role": "primary",
+        "displayName": "Tinta da casca",
+        "canonical": "#f3f0e8",
+        "dark": "#ecebe4",
+        "tonalRamp": [
+          "#2b2822",
+          "#484337",
+          "#665e4c",
+          "#857960",
+          "#a59a83",
+          "#c1bbae",
+          "#dddad4",
+          "#f4f3f1"
+        ]
+      },
+      "chao": {
+        "role": "neutral",
+        "displayName": "Chão",
+        "canonical": "#e9e6e0",
+        "dark": "#181915",
+        "tonalRamp": [
+          "#2b2822",
+          "#484337",
+          "#665e4c",
+          "#857960",
+          "#a59a83",
+          "#c1bbae",
+          "#dddad4",
+          "#f4f3f1"
+        ]
+      },
+      "placa": {
+        "role": "neutral",
+        "displayName": "Placa",
+        "canonical": "#f6f4ef",
+        "dark": "#23241f",
+        "tonalRamp": [
+          "#2e291f",
+          "#4e4632",
+          "#6f6344",
+          "#918054",
+          "#b0a078",
+          "#c8bea8",
+          "#e0dcd1",
+          "#f4f3f0"
+        ]
+      },
+      "rejunte": {
+        "role": "neutral",
+        "displayName": "Rejunte",
+        "canonical": "#d6d2c9",
+        "dark": "#34352f",
+        "tonalRamp": [
+          "#2a2823",
+          "#474239",
+          "#645d4f",
+          "#827964",
+          "#a29986",
+          "#bfbbb0",
+          "#dcdad5",
+          "#f3f3f1"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Grafite",
+        "canonical": "#22231f",
+        "dark": "#ecebe4",
+        "tonalRamp": [
+          "#272825",
+          "#41433d",
+          "#5c5e55",
+          "#76796c",
+          "#979a8e",
+          "#b9bbb4",
+          "#dadad7",
+          "#f2f3f2"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Grafite 2",
+        "canonical": "#5b5a54",
+        "dark": "#a9a79e",
+        "tonalRamp": [
+          "#272825",
+          "#41433d",
+          "#5c5e55",
+          "#76796c",
+          "#979a8e",
+          "#b9bbb4",
+          "#dadad7",
+          "#f2f3f2"
+        ]
+      },
+      "p1": {
+        "role": "secondary",
+        "displayName": "Ardósia",
+        "canonical": "#3e6a8a",
+        "dark": "#6f9bbb",
+        "tonalRamp": [
+          "#1c2830",
+          "#2d4353",
+          "#3c5e77",
+          "#49799c",
+          "#6e9aba",
+          "#a2bbcd",
+          "#cfdae3",
+          "#eff3f5"
+        ]
+      },
+      "p2": {
+        "role": "secondary",
+        "displayName": "Terracota",
+        "canonical": "#b5462f",
+        "dark": "#d9775f",
+        "tonalRamp": [
+          "#361c17",
+          "#5d2d23",
+          "#873b2c",
+          "#b34832",
+          "#ce6e59",
+          "#d9a196",
+          "#e8cfc9",
+          "#f7efee"
+        ]
+      },
+      "nos": {
+        "role": "secondary",
+        "displayName": "Ocre",
+        "canonical": "#d9a441",
+        "dark": "#e0b45a",
+        "tonalRamp": [
+          "#382c15",
+          "#614a1f",
+          "#8d6926",
+          "#bc892a",
+          "#d6a852",
+          "#dec391",
+          "#eadec7",
+          "#f7f4ed"
+        ]
+      },
+      "p1-suave": {
+        "role": "secondary",
+        "displayName": "Ardósia suave",
+        "canonical": "#dde6ec",
+        "dark": "#24323c",
+        "tonalRamp": [
+          "#1c2830",
+          "#2d4353",
+          "#3c5e77",
+          "#49799c",
+          "#6e9aba",
+          "#a2bbcd",
+          "#cfdae3",
+          "#eff3f5"
+        ]
+      },
+      "p2-suave": {
+        "role": "secondary",
+        "displayName": "Terracota suave",
+        "canonical": "#f1dfd8",
+        "dark": "#3a2722",
+        "tonalRamp": [
+          "#361c17",
+          "#5d2d23",
+          "#873b2c",
+          "#b34832",
+          "#ce6e59",
+          "#d9a196",
+          "#e8cfc9",
+          "#f7efee"
+        ]
+      },
+      "nos-suave": {
+        "role": "secondary",
+        "displayName": "Ocre suave",
+        "canonical": "#f3e7cc",
+        "dark": "#3a3222",
+        "tonalRamp": [
+          "#382c15",
+          "#614a1f",
+          "#8d6926",
+          "#bc892a",
+          "#d6a852",
+          "#dec391",
+          "#eadec7",
+          "#f7f4ed"
+        ]
+      },
+      "nos-tinta": {
+        "role": "secondary",
+        "displayName": "Tinta sobre ocre",
+        "canonical": "#22231f",
+        "dark": "#181915",
+        "tonalRamp": [
+          "#272825",
+          "#41433d",
+          "#5c5e55",
+          "#76796c",
+          "#979a8e",
+          "#b9bbb4",
+          "#dadad7",
+          "#f2f3f2"
+        ]
+      },
+      "erro": {
+        "role": "error",
+        "displayName": "Erro",
+        "canonical": "#a3261b",
+        "dark": "#f08a7e",
+        "tonalRamp": [
+          "#391713",
+          "#63221c",
+          "#912b22",
+          "#c13124",
+          "#db584d",
+          "#e1958f",
+          "#ecc9c6",
+          "#f8eeed"
+        ]
+      },
+      "foco": {
+        "role": "primary",
+        "displayName": "Foco",
+        "canonical": "#1f4d3f",
+        "dark": "#9fd3bf",
+        "tonalRamp": [
+          "#1b312b",
+          "#2b5548",
+          "#387a66",
+          "#44a185",
+          "#6abea4",
+          "#9fd0c1",
+          "#cee4dd",
+          "#eff5f4"
+        ]
+      },
+      "acao": {
+        "role": "primary",
+        "displayName": "Ação",
+        "canonical": "#1f4d3f",
+        "dark": "#2f7a63",
+        "tonalRamp": [
+          "#1b312b",
+          "#2b5548",
+          "#387a66",
+          "#44a185",
+          "#6abea4",
+          "#9fd0c1",
+          "#cee4dd",
+          "#eff5f4"
+        ]
+      },
+      "ativo": {
+        "role": "primary",
+        "displayName": "Ativo",
+        "canonical": "#1f4d3f",
+        "dark": "#9fd3bf",
+        "tonalRamp": [
+          "#1b312b",
+          "#2b5548",
+          "#387a66",
+          "#44a185",
+          "#6abea4",
+          "#9fd0c1",
+          "#cee4dd",
+          "#eff5f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-dia": {
+        "displayName": "Display do dia",
+        "purpose": "O número de hoje na casca da Agenda; um por tela."
+      },
+      "display-marca": {
+        "displayName": "Display da marca",
+        "purpose": "O nome Nós na tela de entrada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de aba na casca (Listas, Nós, Mês)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título de folha, nome de pessoa, botões grandes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido e campos."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Legenda de campo e título de grupo, Grafite 2, caixa normal."
+      },
+      "hora": {
+        "displayName": "Hora",
+        "purpose": "Hora de início no cartão de evento, condensada e tabular."
+      },
+      "codigo": {
+        "displayName": "Código",
+        "purpose": "Códigos de convite e de entrada, para ler e ditar."
+      }
+    },
+    "shadows": [
+      {
+        "name": "fab",
+        "value": "0 6px 16px -4px rgb(31 77 63 / 0.55)",
+        "purpose": "Somente o botão + central da barra inferior."
+      },
+      {
+        "name": "pino",
+        "value": "0 1px 3px rgb(0 0 0 / 0.25)",
+        "purpose": "Somente o pino do interruptor."
+      },
+      {
+        "name": "veu-folha",
+        "value": "rgb(15 20 17 / 0.45)",
+        "purpose": "Fundo (::backdrop) atrás de folhas; não é sombra de elemento."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-saida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva única do app."
+      },
+      {
+        "name": "estado",
+        "value": "150–200ms",
+        "purpose": "Cor, opacidade, escala de toque, contorno do ladrilho."
+      },
+      {
+        "name": "folha",
+        "value": "320ms",
+        "purpose": "Folha subindo e descendo, véu aparecendo."
+      },
+      {
+        "name": "novidade",
+        "value": "700ms",
+        "purpose": "Cartão aceso voltando à placa depois de visto (após 2,5s na tela)."
+      },
+      {
+        "name": "toque",
+        "value": "scale 0.95 (ladrilho) / 0.92 (botão +)",
+        "purpose": "Retorno de pressionar."
+      },
+      {
+        "name": "reduzido",
+        "value": "1ms",
+        "purpose": "prefers-reduced-motion: todas as transições e animações."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Folha vira diálogo centrado de 480px."
+      }
+    ],
+    "darkMode": "prefers-color-scheme: dark troca os valores das mesmas variáveis; ver colorMeta.*.dark."
+  },
+  "components": [
+    {
+      "name": "Ladrilho",
+      "kind": "custom",
+      "refersTo": "ladrilho-casca",
+      "description": "O dia como peça de piso: pigmentos de quem tem compromisso, número condensado no miolo; hoje com contorno interno.",
+      "html": "<div class=\"ds-faixa\"><button class=\"ds-ladrilho\" type=\"button\"><svg viewBox=\"0 0 40 40\" class=\"ds-ladrilho-svg\" aria-hidden=\"true\"><rect width=\"40\" height=\"40\" fill=\"var(--garrafa-2)\"/><circle cx=\"20\" cy=\"20\" r=\"11\" fill=\"var(--garrafa)\"/></svg><span>17</span></button><button class=\"ds-ladrilho\" type=\"button\"><svg viewBox=\"0 0 40 40\" class=\"ds-ladrilho-svg\" aria-hidden=\"true\"><rect width=\"40\" height=\"40\" fill=\"var(--garrafa-2)\"/><g fill=\"var(--p1)\"><path d=\"M0 0H17A17 17 0 0 1 0 17Z\"/><path d=\"M40 40H23A17 17 0 0 1 40 23Z\"/></g><circle cx=\"20\" cy=\"20\" r=\"11\" fill=\"var(--garrafa)\"/></svg><span>18</span></button><button class=\"ds-ladrilho ds-hoje\" type=\"button\"><svg viewBox=\"0 0 40 40\" class=\"ds-ladrilho-svg\" aria-hidden=\"true\"><rect width=\"40\" height=\"40\" fill=\"var(--garrafa-2)\"/><g fill=\"var(--p1)\"><path d=\"M0 0H17A17 17 0 0 1 0 17Z\"/><path d=\"M40 40H23A17 17 0 0 1 40 23Z\"/></g><g fill=\"var(--p2)\"><path d=\"M40 0V17A17 17 0 0 1 23 0Z\"/><path d=\"M0 40V23A17 17 0 0 1 17 40Z\"/></g><path d=\"M20 4L36 20L20 36L4 20Z\" fill=\"var(--nos)\"/><circle cx=\"20\" cy=\"20\" r=\"11\" fill=\"var(--garrafa)\"/></svg><span>19</span></button><button class=\"ds-ladrilho\" type=\"button\"><svg viewBox=\"0 0 40 40\" class=\"ds-ladrilho-svg\" aria-hidden=\"true\"><rect width=\"40\" height=\"40\" fill=\"var(--garrafa-2)\"/><g fill=\"var(--p2)\"><path d=\"M40 0V17A17 17 0 0 1 23 0Z\"/><path d=\"M0 40V23A17 17 0 0 1 17 40Z\"/></g><circle cx=\"20\" cy=\"20\" r=\"11\" fill=\"var(--garrafa)\"/></svg><span>20</span></button><button class=\"ds-ladrilho\" type=\"button\"><svg viewBox=\"0 0 40 40\" class=\"ds-ladrilho-svg\" aria-hidden=\"true\"><rect width=\"40\" height=\"40\" fill=\"var(--garrafa-2)\"/><path d=\"M20 4L36 20L20 36L4 20Z\" fill=\"var(--nos)\"/><circle cx=\"20\" cy=\"20\" r=\"11\" fill=\"var(--garrafa)\"/></svg><span>21</span></button></div>",
+      "css": ":root{--garrafa:#1f4d3f;--garrafa-2:#2c5e4f;--garrafa-tinta:#f3f0e8;--chao:#e9e6e0;--placa:#f6f4ef;--rejunte:#d6d2c9;--tinta:#22231f;--tinta-2:#5b5a54;--p1:#3e6a8a;--p2:#b5462f;--nos:#d9a441;--p1-suave:#dde6ec;--p2-suave:#f1dfd8;--acao:#1f4d3f;--ativo:#1f4d3f;--foco:#1f4d3f;--erro:#a3261b}.ds-faixa{display:grid;grid-template-columns:repeat(5,48px);gap:2px;padding:12px;background:var(--garrafa)}.ds-ladrilho{position:relative;aspect-ratio:1;width:48px;padding:0;border:0;border-radius:2px;background:none;cursor:pointer;transition:scale 200ms cubic-bezier(0.16,1,0.3,1)}.ds-ladrilho-svg{position:absolute;inset:0;width:100%;height:100%;border-radius:2px}.ds-ladrilho span{position:relative;display:grid;place-items:center;height:100%;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-stretch:78%;font-size:13px;font-weight:700;color:var(--garrafa-tinta);line-height:1}.ds-hoje{outline:2px solid rgb(243 240 232/0.6);outline-offset:-3px}.ds-ladrilho:hover{filter:brightness(1.08)}.ds-ladrilho:focus-visible{outline:2.5px solid var(--garrafa-tinta);outline-offset:2px}.ds-ladrilho:active{scale:0.95}"
+    },
+    {
+      "name": "Selo",
+      "kind": "chip",
+      "refersTo": "selo-p1",
+      "description": "Quem é: inicial sobre o pigmento da pessoa; losango para os dois.",
+      "html": "<span class=\"ds-selos\"><span class=\"ds-selo ds-p1\">R</span><span class=\"ds-selo ds-p2\">A</span><span class=\"ds-selo ds-nos\"><svg viewBox=\"0 0 20 20\" width=\"15\" height=\"15\" aria-hidden=\"true\"><path d=\"M10 1L19 10L10 19L1 10Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"/><path d=\"M10 6L14 10L10 14L6 10Z\" fill=\"currentColor\"/></svg></span></span>",
+      "css": ":root{--garrafa:#1f4d3f;--garrafa-2:#2c5e4f;--garrafa-tinta:#f3f0e8;--chao:#e9e6e0;--placa:#f6f4ef;--rejunte:#d6d2c9;--tinta:#22231f;--tinta-2:#5b5a54;--p1:#3e6a8a;--p2:#b5462f;--nos:#d9a441;--p1-suave:#dde6ec;--p2-suave:#f1dfd8;--acao:#1f4d3f;--ativo:#1f4d3f;--foco:#1f4d3f;--erro:#a3261b}.ds-selos{display:flex;gap:8px}.ds-selo{display:grid;place-items:center;width:28px;height:28px;border-radius:4px;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-stretch:78%;font-weight:800;font-size:12.6px}.ds-p1{background:var(--p1);color:#fff}.ds-p2{background:var(--p2);color:#fff}.ds-nos{background:var(--nos);color:#22231f}"
+    },
+    {
+      "name": "Cartão de evento",
+      "kind": "card",
+      "refersTo": "cartao-evento",
+      "description": "Hora condensada, título, local e selo; aceso no pigmento de quem alterou até ser visto.",
+      "html": "<div class=\"ds-lista\"><button class=\"ds-cartao\" type=\"button\"><span class=\"ds-hora\"><b>18:00</b><small>19:00</small></span><span class=\"ds-cc\"><span class=\"ds-tit\">Academia</span><span class=\"ds-sub\">Smart Fit</span></span><span class=\"ds-selo ds-p1\">R</span></button><button class=\"ds-cartao ds-novo\" type=\"button\"><span class=\"ds-hora\"><small>Dia todo</small></span><span class=\"ds-cc\"><span class=\"ds-tit\">Aniversário</span><span class=\"ds-aviso\">Ana adicionou</span></span><span class=\"ds-selo ds-p2\">A</span></button></div>",
+      "css": ":root{--garrafa:#1f4d3f;--garrafa-2:#2c5e4f;--garrafa-tinta:#f3f0e8;--chao:#e9e6e0;--placa:#f6f4ef;--rejunte:#d6d2c9;--tinta:#22231f;--tinta-2:#5b5a54;--p1:#3e6a8a;--p2:#b5462f;--nos:#d9a441;--p1-suave:#dde6ec;--p2-suave:#f1dfd8;--acao:#1f4d3f;--ativo:#1f4d3f;--foco:#1f4d3f;--erro:#a3261b}.ds-lista{display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--chao);width:340px}.ds-cartao{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;width:100%;padding:12px;text-align:left;border:1px solid var(--rejunte);border-radius:10px;background:var(--placa);color:var(--tinta);font-family:Archivo,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:border-color 700ms cubic-bezier(0.16,1,0.3,1),background-color 700ms cubic-bezier(0.16,1,0.3,1)}.ds-cartao:hover{border-color:#bfbbb0}.ds-cartao:focus-visible{outline:2.5px solid var(--foco);outline-offset:2px}.ds-cartao:active{filter:brightness(0.95)}.ds-novo{background:var(--p2-suave);border-color:var(--p2)}.ds-hora{font-stretch:78%;line-height:1.25}.ds-hora b{display:block;font-size:17px;font-weight:700}.ds-hora small{display:block;font-size:13px;font-weight:600;color:var(--tinta-2)}.ds-tit{display:block;font-size:16px;font-weight:600}.ds-sub{display:block;font-size:13px;color:var(--tinta-2)}.ds-aviso{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--p2)}.ds-selo{display:grid;place-items:center;width:28px;height:28px;border-radius:4px;font-stretch:78%;font-weight:800;font-size:12.6px}.ds-p1{background:var(--p1);color:#fff}.ds-p2{background:var(--p2);color:#fff}"
+    },
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal no chão: verde-garrafa, 48px, cantos de 10px.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Adicionar</button>",
+      "css": ":root{--garrafa:#1f4d3f;--garrafa-2:#2c5e4f;--garrafa-tinta:#f3f0e8;--chao:#e9e6e0;--placa:#f6f4ef;--rejunte:#d6d2c9;--tinta:#22231f;--tinta-2:#5b5a54;--p1:#3e6a8a;--p2:#b5462f;--nos:#d9a441;--p1-suave:#dde6ec;--p2-suave:#f1dfd8;--acao:#1f4d3f;--ativo:#1f4d3f;--foco:#1f4d3f;--erro:#a3261b}.ds-btn{height:48px;width:280px;border:0;border-radius:10px;background:var(--acao);color:var(--garrafa-tinta);font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:16px;font-weight:700;cursor:pointer}.ds-btn:hover{filter:brightness(1.06)}.ds-btn:focus-visible{outline:2.5px solid var(--foco);outline-offset:2px}.ds-btn:active{filter:brightness(1.1)}.ds-btn:disabled{opacity:0.4}"
+    },
+    {
+      "name": "Botão na casca",
+      "kind": "button",
+      "refersTo": "button-casca",
+      "description": "Botão invertido sobre verde-garrafa nas telas de entrada.",
+      "html": "<div class=\"ds-casca\"><button class=\"ds-btn-casca\" type=\"button\">Entrar</button></div>",
+      "css": ":root{--garrafa:#1f4d3f;--garrafa-2:#2c5e4f;--garrafa-tinta:#f3f0e8;--chao:#e9e6e0;--placa:#f6f4ef;--rejunte:#d6d2c9;--tinta:#22231f;--tinta-2:#5b5a54;--p1:#3e6a8a;--p2:#b5462f;--nos:#d9a441;--p1-suave:#dde6ec;--p2-suave:#f1dfd8;--acao:#1f4d3f;--ativo:#1f4d3f;--foco:#1f4d3f;--erro:#a3261b}.ds-casca{padding:24px;background:var(--garrafa)}.ds-btn-casca{height:56px;width:280px;border:0;border-radius:10px;background:var(--garrafa-tinta);color:var(--garrafa);font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:17px;font-weight:700;cursor:pointer}.ds-btn-casca:hover{filter:brightness(0.97)}.ds-btn-casca:focus-visible{outline:2.5px solid var(--garrafa-tinta);outline-offset:2px}.ds-btn-casca:active{filter:brightness(0.93)}"
+    },
+    {
+      "name": "Botão fantasma",
+      "kind": "button",
+      "refersTo": "button-fantasma",
+      "description": "Ação secundária em texto (Marcar, Limpar, Voltar para hoje).",
+      "html": "<button class=\"ds-fant\" type=\"button\">+ Marcar</button>",
+      "css": ":root{--garrafa:#1f4d3f;--garrafa-2:#2c5e4f;--garrafa-tinta:#f3f0e8;--chao:#e9e6e0;--placa:#f6f4ef;--rejunte:#d6d2c9;--tinta:#22231f;--tinta-2:#5b5a54;--p1:#3e6a8a;--p2:#b5462f;--nos:#d9a441;--p1-suave:#dde6ec;--p2-suave:#f1dfd8;--acao:#1f4d3f;--ativo:#1f4d3f;--foco:#1f4d3f;--erro:#a3261b}.ds-fant{height:44px;padding:0 12px;border:0;border-radius:9999px;background:transparent;color:var(--ativo);font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:700;cursor:pointer}.ds-fant:hover{background:var(--placa)}.ds-fant:focus-visible{outline:2.5px solid var(--foco);outline-offset:2px}.ds-fant:active{background:var(--placa)}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Campo de texto sobre o chão; foco troca a borda para a cor de ação.",
+      "html": "<input class=\"ds-campo\" placeholder=\"Adicionar às compras\">",
+      "css": ":root{--garrafa:#1f4d3f;--garrafa-2:#2c5e4f;--garrafa-tinta:#f3f0e8;--chao:#e9e6e0;--placa:#f6f4ef;--rejunte:#d6d2c9;--tinta:#22231f;--tinta-2:#5b5a54;--p1:#3e6a8a;--p2:#b5462f;--nos:#d9a441;--p1-suave:#dde6ec;--p2-suave:#f1dfd8;--acao:#1f4d3f;--ativo:#1f4d3f;--foco:#1f4d3f;--erro:#a3261b}.ds-campo{height:48px;width:280px;padding:0 12px;border:1px solid var(--rejunte);border-radius:10px;background:var(--placa);color:var(--tinta);font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:16px}.ds-campo::placeholder{color:var(--tinta-2)}.ds-campo:hover{border-color:#bfbbb0}.ds-campo:focus-visible,.ds-campo:focus{outline:none;border-color:var(--ativo)}"
+    },
+    {
+      "name": "Barra inferior",
+      "kind": "nav",
+      "refersTo": "barra-inferior",
+      "description": "Quatro abas e o botão + central saltado, a única peça com sombra.",
+      "html": "<nav class=\"ds-barra\"><button class=\"ds-aba ds-ativa\" type=\"button\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>Agenda</button><button class=\"ds-aba\" type=\"button\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 12h18M12 3v18\"/></svg>Mês</button><button class=\"ds-mais\" type=\"button\" aria-label=\"Novo evento\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"><path d=\"M5 12h14M12 5v14\"/></svg></button><button class=\"ds-aba\" type=\"button\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"><path d=\"m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8\"/></svg>Listas</button><button class=\"ds-aba\" type=\"button\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\"><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/></svg>Nós</button></nav>",
+      "css": ":root{--garrafa:#1f4d3f;--garrafa-2:#2c5e4f;--garrafa-tinta:#f3f0e8;--chao:#e9e6e0;--placa:#f6f4ef;--rejunte:#d6d2c9;--tinta:#22231f;--tinta-2:#5b5a54;--p1:#3e6a8a;--p2:#b5462f;--nos:#d9a441;--p1-suave:#dde6ec;--p2-suave:#f1dfd8;--acao:#1f4d3f;--ativo:#1f4d3f;--foco:#1f4d3f;--erro:#a3261b}.ds-barra{display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;width:375px;margin-top:30px;padding:0 4px;border-top:1px solid var(--rejunte);background:var(--placa)}.ds-aba{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:56px;border:0;background:none;color:var(--tinta-2);font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:color 150ms}.ds-aba:hover{color:var(--tinta)}.ds-aba:focus-visible{outline:2.5px solid var(--foco);outline-offset:2px}.ds-ativa{color:var(--ativo)}.ds-mais{display:grid;place-items:center;width:58px;height:58px;margin:-24px auto 0;border:0;border-radius:14px;background:var(--acao);color:var(--garrafa-tinta);box-shadow:0 6px 16px -4px rgb(31 77 63/0.55);cursor:pointer;transition:scale 150ms cubic-bezier(0.16,1,0.3,1)}.ds-mais:hover{filter:brightness(1.08)}.ds-mais:focus-visible{outline:2.5px solid var(--foco);outline-offset:2px}.ds-mais:active{scale:0.92}"
+    },
+    {
+      "name": "Item de lista",
+      "kind": "custom",
+      "refersTo": "campo",
+      "description": "Linha de compra de 56px com caixa de marcar de 28px; marcado fica riscado.",
+      "html": "<ul class=\"ds-itens\"><li><button class=\"ds-item\" type=\"button\" role=\"checkbox\" aria-checked=\"false\"><span class=\"ds-caixa\"></span>Leite</button></li><li><button class=\"ds-item ds-feito\" type=\"button\" role=\"checkbox\" aria-checked=\"true\"><span class=\"ds-caixa\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><path d=\"M20 6 9 17l-5-5\"/></svg></span>Pão</button></li></ul>",
+      "css": ":root{--garrafa:#1f4d3f;--garrafa-2:#2c5e4f;--garrafa-tinta:#f3f0e8;--chao:#e9e6e0;--placa:#f6f4ef;--rejunte:#d6d2c9;--tinta:#22231f;--tinta-2:#5b5a54;--p1:#3e6a8a;--p2:#b5462f;--nos:#d9a441;--p1-suave:#dde6ec;--p2-suave:#f1dfd8;--acao:#1f4d3f;--ativo:#1f4d3f;--foco:#1f4d3f;--erro:#a3261b}.ds-itens{list-style:none;margin:0;padding:0 16px;width:320px;background:var(--chao)}.ds-itens li+li{border-top:1px solid var(--rejunte)}.ds-item{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:0;background:none;color:var(--tinta);font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:17px;font-weight:500;text-align:left;cursor:pointer}.ds-item:focus-visible{outline:2.5px solid var(--foco);outline-offset:2px}.ds-caixa{display:grid;place-items:center;width:28px;height:28px;box-sizing:border-box;border:2px solid rgb(91 90 84/0.6);border-radius:5px;background:var(--placa);color:var(--garrafa-tinta);transition:background-color 150ms,border-color 150ms}.ds-item:hover .ds-caixa{border-color:var(--tinta-2)}.ds-item:active .ds-caixa{scale:0.95}.ds-feito{font-weight:400;color:var(--tinta-2);text-decoration:line-through}.ds-feito .ds-caixa{background:var(--acao);border-color:var(--acao)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Piso de Ladrilho Hidráulico",
+    "overview": "A agenda do casal é um piso de cimento pigmentado. Cada dia é um ladrilho, e o desenho do ladrilho diz de quem é o dia: quartos de círculo em ardósia nos cantos ↖↘ para a pessoa 1, quartos de círculo em terracota nos cantos ↗↙ para a pessoa 2, um losango ocre no centro para os dois. O app inteiro é feito desse material: uma casca verde-garrafa no topo (o rodapé de azulejo da cozinha), um chão de cimento claro, placas um pouco mais claras para os cartões, e rejunte fino entre tudo.\n\nA superfície é fosca e plana. Não há brilho, vidro, gradiente nem sombra decorativa; a profundidade vem da troca de tom entre casca, chão e placa. A hierarquia vem da escala: o número do dia é enorme e condensado, o resto é tipografia de uso. A categoria costuma ser uma grade branca com pontinhos coloridos; o Nós recusa isso e põe a informação \"de quem é\" no próprio desenho do dia.\n\nO tom é doméstico, não corporativo. Uma única família tipográfica (Archivo, de largura variável) carrega tudo, alternando entre a largura normal para leitura e a largura condensada para números.",
+    "keyCharacteristics": [
+      "Casca verde-garrafa no topo de toda tela; chão de cimento embaixo.",
+      "Três pigmentos de pessoa (ardósia, terracota, ocre) sempre acompanhados de inicial ou forma.",
+      "O ladrilho é a unidade visual: faixa de 14 dias na Agenda, grade do Mês, marca do app.",
+      "Numerais condensados e tabulares; Archivo como única família.",
+      "Fosco e plano: profundidade por tom, não por sombra.",
+      "Claro por padrão, escuro seguindo o sistema, com os mesmos papéis de cor."
+    ],
+    "rules": [
+      {
+        "name": "The Pigmento de Pessoa Rule",
+        "body": "Ardósia, terracota e ocre significam pessoa 1, pessoa 2 e os dois, e nada mais. Nunca usar esses pigmentos para estado, categoria ou decoração; e nunca sozinhos: sempre com inicial, losango ou posição no ladrilho.",
+        "section": "colors"
+      },
+      {
+        "name": "The Uma Casca Rule",
+        "body": "Verde-garrafa é a casca do topo e a cor de ação; aparece em um bloco por tela (a casca) mais os botões de ação. O corpo da tela é chão e placa.",
+        "section": "colors"
+      },
+      {
+        "name": "The Escala, Não Peso Rule",
+        "body": "A hierarquia vem de tamanho e largura (condensado contra normal), não de cor. Pesos ficam entre 400 e 800; títulos de seção são 14px negrito, não maiores.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rejunte Rule",
+        "body": "Ladrilhos se encostam com 2px de folga e cantos de 2px: é piso, não grade de botões. Nunca espaçar ladrilhos como cartões.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fosco Rule",
+        "body": "Cartões, campos, ladrilhos e barras não têm sombra, brilho, gradiente nem `backdrop-filter`. Se algo precisa se destacar, troca de tom ou ganha contorno.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tracejado Rule",
+        "body": "Borda tracejada é reservada a estado pendente ou vazio. Nunca como decoração.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do usar ardósia (#3e6a8a), terracota (#b5462f) e ocre (#d9a441) somente para pessoa 1, pessoa 2 e os dois, sempre junto de inicial, losango ou posição no ladrilho.",
+      "Do abrir toda tela com a casca verde-garrafa (#1f4d3f) e deixar o corpo em chão (#e9e6e0) e placa (#f6f4ef).",
+      "Do usar a largura condensada (78%) de Archivo para números: dia, hora, ladrilho, selo, código.",
+      "Do separar ladrilhos com 2px de rejunte e cantos de 2px.",
+      "Do contornar placas com 1px de rejunte (#d6d2c9) em vez de sombra.",
+      "Do usar borda tracejada para o que ainda está pendente ou vazio.",
+      "Do manter alvos de toque com 44px ou mais e ações principais na metade de baixo.",
+      "Do animar com `cubic-bezier(0.16, 1, 0.3, 1)`: 150–200ms para estado, 320ms para folhas, 700ms para o apagar de uma novidade."
+    ],
+    "donts": [
+      "Don't pôr sombra em cartões, campos, ladrilhos ou barras; a sombra é exclusiva do botão + central e do pino do interruptor.",
+      "Don't usar vidro, `backdrop-filter`, gradientes ou brilho.",
+      "Don't usar pigmento de pessoa para estado, categoria ou ênfase genérica.",
+      "Don't marcar dias com pontinhos coloridos numa grade branca; o desenho do ladrilho é a marca.",
+      "Don't introduzir uma segunda família tipográfica.",
+      "Don't pôr rótulos em caixa alta ou com espaçamento largo acima de títulos; espaçamento largo é só para códigos a serem lidos em voz alta.",
+      "Don't usar cantos acima de 14px em peças; pílula só para botões fantasma, sinal de sincronia e trilho do interruptor."
+    ]
+  }
+}

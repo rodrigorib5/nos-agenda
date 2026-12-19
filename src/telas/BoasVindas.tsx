@@ -73,7 +73,7 @@ export function BoasVindas({ onPronto }: { onPronto: () => void }) {
 
       <div className="flex flex-col gap-3 pb-8">
         {erro && (
-          <p role="alert" className="text-[15px] font-semibold text-[#ffb4a6]">
+          <p role="alert" className="text-[15px] font-semibold text-erro-casca">
             {erro}
           </p>
         )}

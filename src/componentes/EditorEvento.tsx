@@ -50,7 +50,7 @@ function somarHora(h: string, min: number): string {
 }
 
 const campo =
-  'w-full rounded-[8px] border border-rejunte bg-placa px-3 py-3 text-[16px] text-tinta placeholder:text-tinta-2 focus:border-garrafa focus:outline-none'
+  'w-full rounded-[8px] border border-rejunte bg-placa px-3 py-3 text-[16px] text-tinta placeholder:text-tinta-2 focus:border-ativo focus:outline-none'
 
 export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtivas, onFechar }: Props) {
   const ev = oc?.evento

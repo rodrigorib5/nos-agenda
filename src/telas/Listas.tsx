@@ -81,7 +81,7 @@ export function Listas({ lista, setLista, campoRef }: Props) {
           placeholder={n.placeholder}
           enterKeyHint="enter"
           autoComplete="off"
-          className="h-12 min-w-0 flex-1 rounded-[10px] border border-rejunte bg-placa px-3 text-[16px] placeholder:text-tinta-2 focus:border-garrafa focus:outline-none"
+          className="h-12 min-w-0 flex-1 rounded-[10px] border border-rejunte bg-placa px-3 text-[16px] placeholder:text-tinta-2 focus:border-ativo focus:outline-none"
         />
         <button
           type="submit"

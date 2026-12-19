@@ -80,7 +80,7 @@ export function Entrar() {
               Enviamos um código de 6 números. Sem senha.
             </p>
             {erro && (
-              <p id="erro-entrar" role="alert" className="text-[15px] font-semibold text-[#ffb4a6]">
+              <p id="erro-entrar" role="alert" className="text-[15px] font-semibold text-erro-casca">
                 {erro}
               </p>
             )}
@@ -128,7 +128,7 @@ export function Entrar() {
               aria-describedby={erro ? 'erro-codigo' : undefined}
             />
             {erro && (
-              <p id="erro-codigo" role="alert" className="text-[15px] font-semibold text-[#ffb4a6]">
+              <p id="erro-codigo" role="alert" className="text-[15px] font-semibold text-erro-casca">
                 {erro}
               </p>
             )}

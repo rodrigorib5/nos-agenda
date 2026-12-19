@@ -29,6 +29,7 @@
   --erro: #a3261b;
   --foco: #1f4d3f;
   --acao: #1f4d3f; /* botões principais */
+  --erro-casca: #ffb4a6; /* erro sobre o verde */
   --ativo: #1f4d3f; /* aba ativa, links */
   color-scheme: light;
 }
@@ -77,6 +78,7 @@
   --color-nos-tinta: var(--nos-tinta);
   --color-erro: var(--erro);
   --color-acao: var(--acao);
+  --color-erro-casca: var(--erro-casca);
   --color-ativo: var(--ativo);
   --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
 }
