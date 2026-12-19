@@ -108,7 +108,7 @@ export function Entrar() {
               aria-describedby={erro ? 'erro-entrar' : 'dica-entrar'}
             />
             <p id="dica-entrar" className="text-[14px] opacity-75">
-              Enviamos um e-mail para você entrar. Sem senha.
+              Enviamos um código de 6 números. Sem senha.
             </p>
             {erro && (
               <p id="erro-entrar" role="alert" className="text-[15px] font-semibold text-erro-casca">
@@ -116,7 +116,7 @@ export function Entrar() {
               </p>
             )}
             <button type="submit" disabled={ocupado || !email.includes('@')} className={botao}>
-              {ocupado ? 'Enviando…' : 'Receber e-mail de entrada'}
+              {ocupado ? 'Enviando…' : 'Receber código'}
             </button>
           </form>
         ) : (
@@ -138,14 +138,12 @@ export function Entrar() {
             >
               <ArrowLeft size={18} aria-hidden="true" /> Trocar e-mail
             </button>
-            <p className="text-[17px] leading-snug font-semibold">
-              Abra o e-mail enviado para {email.trim()} e toque no link para entrar.
-            </p>
-            <label htmlFor="codigo" className="mt-2 text-[15px] opacity-85">
-              Se o e-mail trouxer um código de 6 números, digite aqui
+            <label htmlFor="codigo" className="text-[15px] font-semibold">
+              Código de 6 números enviado para {email.trim()}
             </label>
             <input
               id="codigo"
+              autoFocus
               inputMode="numeric"
               autoComplete="one-time-code"
               pattern="[0-9]*"

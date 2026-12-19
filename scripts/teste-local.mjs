@@ -28,9 +28,9 @@ async function pessoa(browser, email, esquema = 'light') {
   p.on('console', (m) => m.type() === 'error' && erros.push(`${email} console: ${m.text()}`))
   await p.goto(APP)
   await p.getByLabel('Seu e-mail').fill(email)
-  await p.getByRole('button', { name: 'Receber e-mail de entrada' }).click()
+  await p.getByRole('button', { name: 'Receber código' }).click()
   const c = await codigoPara(email)
-  await p.getByLabel(/código de 6 números/).fill(c)
+  await p.getByLabel(/Código de 6 números/).fill(c)
   await p.getByPlaceholder('Seu nome ou apelido').waitFor()
   return { ctx, p }
 }
@@ -46,8 +46,8 @@ const shot = (p, nome) => p.screenshot({ path: `${out}/${nome}.png` })
   await p.getByLabel('Seu e-mail').waitFor()
   await shot(p, '00-entrar-email')
   await p.getByLabel('Seu e-mail').fill(`visita-${sufixo}@teste.local`)
-  await p.getByRole('button', { name: 'Receber e-mail de entrada' }).click()
-  await p.getByLabel(/código de 6 números/).waitFor()
+  await p.getByRole('button', { name: 'Receber código' }).click()
+  await p.getByLabel(/Código de 6 números/).waitFor()
   await shot(p, '00-entrar-codigo')
   await ctx.close()
 }
