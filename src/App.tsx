@@ -141,6 +141,7 @@ function Principal({ meuId, email }: { meuId: string; email: string | undefined 
         aberta={!!editor}
         oc={editor?.oc ?? null}
         diaInicial={editor?.dia ?? hoje}
+        eventos={eventos}
         pessoas={pessoas}
         notificacoesAtivas={pushLigado}
         onFechar={() => setEditor(null)}

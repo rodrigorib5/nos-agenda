@@ -1,8 +1,9 @@
 import { Bell, MapPin, Repeat, Trash2 } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { Oc } from '../lib/agenda'
 import type { Pessoas } from '../lib/ganchos'
 import { salvar } from '../lib/sincronia'
+import { sugerirEventos } from '../lib/sugestoes'
 import { chaveDoDia, hhmm, instante, somarDias, diferencaDias, type DiaChave, type Repeticao } from '../lib/tempo'
 import type { Evento, Slot } from '../lib/tipos'
 import { Folha } from './Folha'
@@ -13,6 +14,8 @@ interface Props {
   /** ocorrência sendo editada, ou null para novo */
   oc: Oc | null
   diaInicial: DiaChave
+  /** tudo que já está na agenda, para sugerir nomes repetidos */
+  eventos: Evento[]
   pessoas: Pessoas
   notificacoesAtivas: boolean
   onFechar: () => void
@@ -52,7 +55,7 @@ function somarHora(h: string, min: number): string {
 const campo =
   'w-full rounded-[8px] border border-rejunte bg-placa px-3 py-3 text-[16px] text-tinta placeholder:text-tinta-2 focus:border-ativo focus:outline-none'
 
-export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtivas, onFechar }: Props) {
+export function EditorEvento({ aberta, oc, diaInicial, eventos, pessoas, notificacoesAtivas, onFechar }: Props) {
   const ev = oc?.evento
   const [titulo, setTitulo] = useState('')
   const [dono, setDono] = useState<Slot | null>(null)
@@ -68,11 +71,19 @@ export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtiv
   const [notas, setNotas] = useState('')
   const [confirmarApagar, setConfirmarApagar] = useState(false)
   const [erro, setErro] = useState('')
+  const [listando, setListando] = useState(false)
+  const [marcada, setMarcada] = useState(-1)
+  /** campos que a pessoa já mexeu: a sugestão não passa por cima deles */
+  const mexidos = useRef(new Set<string>())
+
+  const sugestoes = aberta && !ev && listando ? sugerirEventos(eventos, titulo) : []
 
   useEffect(() => {
     if (!aberta) return
     setConfirmarApagar(false)
     setErro('')
+    setListando(false)
+    mexidos.current.clear()
     if (ev) {
       const i = new Date(ev.starts_at)
       const f = ev.ends_at ? new Date(ev.ends_at) : i
@@ -117,6 +128,43 @@ export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtiv
     const n = diferencaDias(diaFim, dia)
     setDia(v)
     setDiaFim(somarDias(v, Math.max(0, n)))
+  }
+
+  /** Repete um evento já criado: nome e detalhes vêm dele, o dia continua o escolhido. */
+  function usarSugestao(s: Evento) {
+    const livre = (...ids: string[]) => !ids.some((id) => mexidos.current.has(id))
+    setTitulo(s.title)
+    setErro('')
+    setListando(false)
+    if (livre('dono')) setDono(s.owner)
+    if (livre('ev-local')) setLocal(s.location ?? '')
+    if (livre('ev-lembrete')) setLembrete(s.reminder_minutes)
+    if (livre('dia-todo', 'ev-ini', 'ev-fim', 'ev-dia-fim')) {
+      const i = new Date(s.starts_at)
+      const f = s.ends_at ? new Date(s.ends_at) : i
+      const ultimo = s.all_day && s.ends_at ? somarDias(chaveDoDia(f), -1) : chaveDoDia(f)
+      setDiaTodo(s.all_day)
+      setDiaFim(somarDias(dia, Math.max(0, diferencaDias(ultimo, chaveDoDia(i)))))
+      if (!s.all_day) {
+        setIni(hhmm(i))
+        setFim(hhmm(f))
+      }
+    }
+  }
+
+  function teclaNoTitulo(e: KeyboardEvent<HTMLInputElement>) {
+    if (!sugestoes.length || e.nativeEvent.isComposing) return
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      const n = sugestoes.length
+      setMarcada((m) => (e.key === 'ArrowDown' ? (m + 1) % n : m <= 0 ? n - 1 : m - 1))
+    } else if (e.key === 'Enter' && sugestoes[marcada]) {
+      e.preventDefault()
+      usarSugestao(sugestoes[marcada])
+    } else if (e.key === 'Escape') {
+      e.preventDefault() // fecha só a lista, não a folha
+      setListando(false)
+    }
   }
 
   async function gravar() {
@@ -203,6 +251,10 @@ export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtiv
           e.preventDefault()
           void gravar()
         }}
+        onChange={(e) => {
+          const c = e.target as unknown as HTMLInputElement
+          mexidos.current.add(c.name || c.id)
+        }}
         className="flex flex-col gap-5 pt-2"
       >
         {confirmarApagar && ev && (
@@ -221,7 +273,7 @@ export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtiv
           </div>
         )}
 
-        <div>
+        <div className="relative">
           <label htmlFor="ev-titulo" className="sr-only">
             Título
           </label>
@@ -232,7 +284,16 @@ export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtiv
             onChange={(e) => {
               setTitulo(e.target.value)
               setErro('')
+              setListando(true)
+              setMarcada(-1)
             }}
+            onKeyDown={teclaNoTitulo}
+            onBlur={() => setListando(false)}
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={sugestoes.length > 0}
+            aria-controls="ev-sugestoes"
+            aria-activedescendant={sugestoes[marcada] ? `ev-sugestao-${marcada}` : undefined}
             placeholder="O que vai acontecer?"
             enterKeyHint="done"
             autoComplete="off"
@@ -244,6 +305,33 @@ export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtiv
             <p id="ev-erro" className="mt-1.5 text-[14px] font-semibold text-erro">
               {erro}
             </p>
+          )}
+          {sugestoes.length > 0 && (
+            <ul
+              id="ev-sugestoes"
+              role="listbox"
+              aria-label="Eventos que você já criou"
+              className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-[10px] border border-tinta-2 bg-placa"
+            >
+              {sugestoes.map((s, i) => (
+                <li
+                  key={s.id}
+                  id={`ev-sugestao-${i}`}
+                  role="option"
+                  aria-selected={i === marcada}
+                  onMouseDown={(e) => e.preventDefault()} // o campo não perde o foco antes do toque
+                  onClick={() => usarSugestao(s)}
+                  className={`flex min-h-12 cursor-pointer items-center gap-3 px-3 py-2 select-none active:bg-chao ${i > 0 ? 'border-t border-rejunte' : ''} ${i === marcada ? 'bg-chao' : ''}`}
+                >
+                  <Selo slot={s.owner} nome={pessoas.nome(s.owner)} tamanho={24} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[16px] font-semibold">{s.title}</span>
+                    {s.location && <span className="block truncate text-[13px] text-tinta-2">{s.location}</span>}
+                  </span>
+                  <span className="shrink-0 text-[14px] text-tinta-2">{s.all_day ? 'Dia todo' : hhmm(new Date(s.starts_at))}</span>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
 
@@ -272,7 +360,14 @@ export function EditorEvento({ aberta, oc, diaInicial, pessoas, notificacoesAtiv
           <legend className="mb-2 text-[13px] font-bold text-tinta-2">Quando</legend>
           <label className="flex h-11 items-center justify-between">
             <span className="text-[16px] font-medium">Dia todo</span>
-            <Interruptor ligado={diaTodo} onMudar={setDiaTodo} rotulo="Dia todo" />
+            <Interruptor
+              ligado={diaTodo}
+              onMudar={(v) => {
+                mexidos.current.add('dia-todo')
+                setDiaTodo(v)
+              }}
+              rotulo="Dia todo"
+            />
           </label>
           <div className="grid grid-cols-[1fr_auto] gap-2">
             <Rotulo id="ev-dia" texto="Começa">
